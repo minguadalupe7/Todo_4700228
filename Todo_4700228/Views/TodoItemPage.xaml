@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Todo_4700228.Views.TodoItemPage"
+             xmlns:models="clr-namespace:Todo_4700228.Models"
+             Title="{Binding Name}">
+
+    <!-- Esta página muestra los detalles de una tarea -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             VerticalOptions="StartAndExpand">
+
+            <!-- Campo para el nombre de la tarea -->
+            <Label Text="Name"/>
+            <Entry Text="{Binding Name}"/>
+
+            <!-- Campo para las notas o descripción -->
+            <Label Text="Notes"/>
+            <Entry Text="{Binding Notes}"/>
+
+            <!-- Interruptor que marca si la tarea está terminada -->
+            <Label Text="Done"/>
+            <Switch IsToggled="{Binding Done}"/>
+
+            <!-- Botones para guardar, eliminar o cancelar -->
+            <Button Text="Save"
+                    Clicked="Button_Clicked"/>
+            <Button Text="Delete"
+                    Clicked="Button_Clicked_1"/>
+            <Button Text="Cancel"
+                    Clicked="Button_Clicked_2"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

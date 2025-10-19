@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Todo_4700228.Views.TodoListPage"
+              xmlns:models="clr-namespace:Todo_4700228.Models"
+              xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+              ios:Page.UseSafeArea="True"
+             Title="TodoListPage">
+
+    <!--
+        Esta página muestra la lista de tareas guardadas en la base de datos.
+    -->
+
+    <Grid RowDefinitions="*,Auto">
+        <!-- CollectionView: lista que muestra todos los elementos TodoItem -->
+        <CollectionView 
+            VerticalOptions="Fill"
+            ItemsSource="{Binding Items}"
+            SelectionMode="Single"
+            SelectionChanged="CollectionView_SelectionChanged">
+
+            <!-- Plantilla que define cómo se muestra cada tarea -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TodoItem">
+
+                    <Grid ColumnDefinitions="*, Auto" Padding="20">
+
+                        <!-- Muestra el nombre de la tarea -->
+                        <Label Text="{Binding Name}"
+                               VerticalTextAlignment="Center"/>
+
+                        <!-- Muestra un ícono de check si la tarea está completada -->
+                        <Label Text="✔️"
+                               Grid.Column="1"
+                               VerticalTextAlignment="Center"
+                               IsVisible="{Binding Done}"/>
+                    </Grid>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Botón para agregar una nueva tarea -->
+        <Button Grid.Row="1" Text="Add New Item" Clicked="Button_Clicked" Margin="20"/>
+
+    </Grid>
+</ContentPage>
